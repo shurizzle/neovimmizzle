@@ -7,7 +7,12 @@
     (set config.pezzo {:install_info {:url "https://github.com/shurizzle/tree-sitter-pezzo"
                                       :files [:src/parser.c]
                                       :revision :782d4b528ed5b8d21909ff2c174c595f8dd02d09}
-                       :filetype :pezzo})))
+                       :filetype :pezzo})
+    (set config.lean {:install_info {:url "https://github.com/Julian/tree-sitter-lean"
+                                     :files [:src/parser.c :src/scanner.c]
+                                     :branch :main
+                                     :queries :queries}
+                      :filetype :lean})))
 
 (fn build []
   (add-parsers)
