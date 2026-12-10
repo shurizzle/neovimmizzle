@@ -478,7 +478,7 @@
 
   ;; editor {{{
 
-  (use-package! :ahmedkhalf/project.nvim
+  (use-package! :DrKJeff16/project.nvim
                 :main :project_nvim
                 :opts [])
 

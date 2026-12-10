@@ -37,7 +37,7 @@
          {:mode :n : desc 1 (.. :<leader> k)})
  :cmd [:Telescope]
  :deps [:rcarriga/nvim-notify
-        :ahmedkhalf/project.nvim
+        :DrKJeff16/project.nvim
         :nvim-telescope/telescope-fzf-native.nvim
         :nvim-telescope/telescope-ui-select.nvim]
  : init
