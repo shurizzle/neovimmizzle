@@ -454,7 +454,7 @@
                           (vim.api.nvim_create_autocmd
                             [:BufRead :BufNewFile]
                             {:pattern :*.html
-                             :callback (. vim.fn "jinja#AdjustFiletype")})))
+                             :callback #((. vim.fn "jinja#AdjustFiletype"))})))
 
   (use-package! "https://git.sr.ht/~maxgyver83/hare-jump.vim"
                 :lazy true
