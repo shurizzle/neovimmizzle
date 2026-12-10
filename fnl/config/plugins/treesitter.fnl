@@ -1,3 +1,23 @@
+(fn init []
+  ;; nvim 0.13 dropped `all = false` (handler gets the last node per capture);
+  ;; nvim-treesitter master still relies on it. Restore it for opted-in handlers.
+  (let [q vim.treesitter.query
+        unwrap (fn [h]
+                 (fn [captures ...]
+                   (let [m {}]
+                     (each [k v (pairs captures)]
+                       (tset m k (. v (length v))))
+                     (h m ...))))
+        wrap (fn [orig]
+               (fn [name h opts]
+                 (orig name
+                       (if (and (= :table (type opts)) (= false opts.all))
+                           (unwrap h)
+                           h)
+                       opts)))]
+    (set q.add_directive (wrap q.add_directive))
+    (set q.add_predicate (wrap q.add_predicate))))
+
 (fn add-parsers []
   (let [config ((. (require :nvim-treesitter.parsers) :get_parser_configs))]
     (set config.prolog {:install_info {:url "https://github.com/Rukiza/tree-sitter-prolog"
@@ -56,5 +76,6 @@
        :TSInstallSync
        :TSInstallFromGrammar]
  :deps :nvim-treesitter/nvim-treesitter-textobjects
+ : init
  : build
  : config}
