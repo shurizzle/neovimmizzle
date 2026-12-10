@@ -479,7 +479,7 @@
   ;; editor {{{
 
   (use-package! :DrKJeff16/project.nvim
-                :main :project_nvim
+                :main :project
                 :opts [])
 
   (use-package! :nvim-treesitter/nvim-treesitter
