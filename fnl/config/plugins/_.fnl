@@ -484,7 +484,7 @@
 
   (use-package! :nvim-treesitter/nvim-treesitter
                 :name :treesitter
-                :branch :master)
+                :branch :main)
 
   (use-package! :JoosepAlviste/nvim-ts-context-commentstring
                 :enabled (not (has :nvim-0.10))
