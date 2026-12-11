@@ -35,14 +35,18 @@
 
 (fn attach [ts buf ft]
   (let [lang (vim.treesitter.language.get_lang ft)]
-    (when (and lang (not= lang :comment) (not (start buf lang ft))
-               (vim.tbl_contains (ts.get_available) lang))
-      ;; async install, then start on the still-valid buffer
-      (: (ts.install lang) :await
-         (fn []
-           (when (vim.api.nvim_buf_is_valid buf)
-             (vim.api.nvim_buf_call buf (fn []
-                                          (start buf lang ft)))))))))
+    (when (and lang (not= lang :comment))
+      ;; check installed, not just startable: a stray parser on the rtp
+      ;; would start without the queries that install copies to site/
+      (if (vim.tbl_contains (ts.get_installed) lang)
+          (start buf lang ft)
+          (when (vim.tbl_contains (ts.get_available) lang)
+            ;; async install, then start on the still-valid buffer
+            (: (ts.install lang) :await
+               (fn []
+                 (when (vim.api.nvim_buf_is_valid buf)
+                   (vim.api.nvim_buf_call buf (fn []
+                                                (start buf lang ft)))))))))))
 
 (fn config []
   (add-parsers)
