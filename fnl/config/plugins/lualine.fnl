@@ -1,3 +1,4 @@
+(local {: const : string?} (require :config.stdlib))
 (local DEFAULT_OPTS {:nerdfont true})
 
 (fn config []

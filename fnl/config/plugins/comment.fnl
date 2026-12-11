@@ -1,3 +1,4 @@
+(local {: has} (require :config.stdlib))
 (fn config []
   (local {: create_pre_hook}
          (require :ts_context_commentstring.integrations.comment_nvim))

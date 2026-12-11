@@ -1,3 +1,4 @@
+(local {: empty?} (require :config.stdlib))
 (fn props [def]
   (.. :guifg= (or def.fg :NONE) " guibg=" (or def.bg :NONE)
       " guisp=NONE blend=NONE" " gui=" (or def.gui :NONE)))

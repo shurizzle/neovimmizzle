@@ -1,3 +1,4 @@
+(local {: dec : has : inc : inspect : some} (require :config.stdlib))
 (set vim.g.mapleader ",")
 (set vim.g.maplocalleader ",")
 (local {:set kset} vim.keymap)

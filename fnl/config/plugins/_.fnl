@@ -1,3 +1,4 @@
+(local {: has : inc : string?} (require :config.stdlib))
 
 ;; fnlfmt: skip
 (let [*packages* []

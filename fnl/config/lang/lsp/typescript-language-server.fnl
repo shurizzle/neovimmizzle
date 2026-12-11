@@ -1,3 +1,4 @@
+(local {: exepath} (require :config.stdlib))
 (local installer (require :config.lang.installer))
 
 (fn config []

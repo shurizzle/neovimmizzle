@@ -1,3 +1,4 @@
+(local {: some : string?} (require :config.stdlib))
 (fn ensure-bufnr [bufnr]
   (vim.validate :bufnr bufnr :number)
   (if (= 0 bufnr) (vim.api.nvim_get_current_buf) bufnr))

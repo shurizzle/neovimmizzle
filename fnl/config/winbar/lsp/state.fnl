@@ -1,3 +1,4 @@
+(local {: empty? : nil? : some} (require :config.stdlib))
 (local State {:servers {} :changedtick 0 :requesting false})
 
 (fn State.new [self]

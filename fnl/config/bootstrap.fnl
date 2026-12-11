@@ -91,24 +91,6 @@
                                   fennel.path]
                                  ";")))
 
-(fn slurp [path]
-  (case (io.open path :r)
-    (nil _msg) nil
-    f (let [content (f:read :*all)]
-        (f:close)
-        content)))
-
-(fn additional-macros []
-  (local f (require :hotpot.fennel))
-  (local fc (require :fennel.compiler))
-  (f.eval (slurp (join-paths (vim.fn.stdpath :config) :fnl :config
-                             :init-macros.fnl))
-          {:env :_COMPILER :scope fc.scopes.compiler}))
-
-(let [fc (require :fennel.compiler)]
-  (set fc.scopes.global.macros
-       (vim.tbl_deep_extend :force fc.scopes.global.macros (additional-macros))))
-
 (do
   (fn build [files]
     (local {: build} (require :hotpot.api.make))

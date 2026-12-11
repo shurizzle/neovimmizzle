@@ -1,3 +1,4 @@
+(local {: empty? : inc} (require :config.stdlib))
 (var *vertical-wins* [])
 (var *sb* nil)
 

@@ -1,3 +1,4 @@
+(local {: copy : function? : has : table?} (require :config.stdlib))
 (local {: scandir : stat} (require :config.fs))
 (local {:join join-paths} (require :config.path))
 (local lsp (require :config.lang.lsp))
@@ -30,7 +31,7 @@
   (var count 1)
 
   (fn continue []
-    (dec! count)
+    (set count (- count 1))
     (when (= 0 count)
       (let [fmts (vim.tbl_values state.fmt)]
         (each [_ ft (ipairs lang.ft)]
@@ -46,7 +47,7 @@
     (let [f (. lsp lsp-name)]
       (if f
           (do
-            (inc! count)
+            (set count (+ count 1))
             (f (fn [res]
                  (tset state.lsp lsp-name res)
                  (continue))))
@@ -56,7 +57,7 @@
     (let [f (. formatter fmt)]
       (if f
           (do
-            (inc! count)
+            (set count (+ count 1))
             (f (fn [res]
                  (tset state.fmt fmt res)
                  (continue))))
@@ -67,7 +68,7 @@
           f (. linter lint)]
       (if f
           (do
-            (inc! count)
+            (set count (+ count 1))
             (f (fn [res]
                  (tset state.lint lint res)
                  (continue))))

@@ -1,3 +1,4 @@
+(local {: exepath : has : some : string? : table?} (require :config.stdlib))
 (local {:join path-join : executable? : bin-in-dir} (require :config.path))
 (local {: access : scandir : stat} (require :config.fs))
 (local {: split : filter-map} (require :config.iter))

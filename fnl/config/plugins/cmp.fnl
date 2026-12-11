@@ -1,3 +1,4 @@
+(local {: dec : nil?} (require :config.stdlib))
 (fn has-words-before []
   (let [[line col] (vim.api.nvim_win_get_cursor 0)]
     (and (not= 0 col) (nil? (-> (vim.api.nvim_buf_get_lines 0 (dec line) line

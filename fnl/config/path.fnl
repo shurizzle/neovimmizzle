@@ -1,3 +1,4 @@
+(local {: readonly-table : some} (require :config.stdlib))
 (macro filename [x]
   (. x :filename))
 

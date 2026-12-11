@@ -1,3 +1,4 @@
+(local {: function?} (require :config.stdlib))
 (fn get-prompt-text [prompt default-prompt]
   (let [prompt-text (or prompt default-prompt)]
     (if (= ":" (prompt-text:sub -1))

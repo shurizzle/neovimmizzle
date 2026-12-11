@@ -1,3 +1,4 @@
+(local {: inc : nil?} (require :config.stdlib))
 (fn config []
   (fn prequire [what]
     (local [ok lib] [(pcall #(require what))])

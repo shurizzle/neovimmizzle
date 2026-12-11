@@ -1,3 +1,4 @@
+(local {: exepath} (require :config.stdlib))
 (local {: lspconfig} (require :config.lang.util))
 
 (fn [cb]

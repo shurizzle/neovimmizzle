@@ -1,3 +1,4 @@
+(local {: empty? : string?} (require :config.stdlib))
 (local uv (require :luv))
 
 (fn map-scandir [fs ...]

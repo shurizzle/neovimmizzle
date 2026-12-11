@@ -1,3 +1,4 @@
+(local {: has : some} (require :config.stdlib))
 (local lsp_fallback (when (not (has :nvim-0.11)) true))
 
 (fn format [args]
@@ -32,7 +33,7 @@
                                     []))
 
 (fn truish-or-nil? [x]
-  (not (matches x (or 0 false))))
+  (not (or (= x 0) (= x false))))
 
 (fn format? [bufnr]
   (and (truish-or-nil? vim.g.autoformat)

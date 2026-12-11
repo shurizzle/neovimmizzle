@@ -1,3 +1,4 @@
+(local {: inc} (require :config.stdlib))
 (var *sb* nil)
 
 (fn config []

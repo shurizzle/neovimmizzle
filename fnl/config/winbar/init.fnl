@@ -1,3 +1,5 @@
+(local {: empty? : nil? : starts-with? : string? : strip-prefix}
+       (require :config.stdlib))
 (local {: ensure-winnr : buf-get-windows : stl-escape}
        (require :config.winbar.util))
 

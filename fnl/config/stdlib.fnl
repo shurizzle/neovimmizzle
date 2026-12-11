@@ -124,6 +124,28 @@
       (set called true)
       (f ...))))
 
+(fn inspect [what]
+  "Pretty-prints the given value."
+  (-> what (vim.inspect) (print)))
+
+(fn has [what]
+  "True if the given vim feature is supported."
+  (not= (vim.fn.has what) 0))
+
+(fn executable [what]
+  "True if the given executable is available."
+  (not= (vim.fn.executable what) 0))
+
+(fn exepath [exe]
+  "Full path of the given executable or nil."
+  (let [path (vim.fn.exepath exe)]
+    (if (= "" path) nil path)))
+
+(fn readonly-table [t]
+  "Returns a read-only proxy of the given table."
+  (setmetatable {}
+                {:__index #(. t $2) :__newindex #nil}))
+
 {: nil?
  : number?
  : boolean?
@@ -150,4 +172,9 @@
  : ends-with?
  : strip-suffix
  : slurp
- : once}
+ : once
+ : inspect
+ : has
+ : executable
+ : exepath
+ : readonly-table}

@@ -1,24 +1,15 @@
-(local {: global-mangling} (require :fennel.compiler))
-(fn global-set [name what]
-  (tset _G name what)
-  (tset _G (global-mangling name) what))
+(local {: has : executable : nil? : function?} (require :config.stdlib))
 
-(let [prefix (if (has :terminal) "terminal " "noautocmd new | terminal ")
-      f (fn [cmd]
-          (let [(ok tt) (pcall require :toggleterm.terminal)]
-            (if ok
-                (: (tt.Terminal:new {: cmd
-                                     :close_on_exit false
-                                     :on_open (fn [] (vim.cmd :stopinsert!))})
-                   :toggle)
-                (vim.api.nvim_command (.. prefix cmd)))))]
-  (global-set :term-run f))
-
-(global-set :exepath (fn [exe]
-                       (let [path (vim.fn.exepath exe)]
-                         (if (= "" path)
-                             nil
-                             path))))
+(local term-run
+       (let [prefix (if (has :terminal) "terminal " "noautocmd new | terminal ")]
+         (fn [cmd]
+           (let [[ok tt] [(pcall require "toggleterm.terminal")]]
+             (if ok
+                 (: (tt.Terminal:new {: cmd
+                                      :close_on_exit false
+                                      :on_open (fn [] (vim.cmd :stopinsert!))})
+                    :toggle)
+                 (vim.api.nvim_command (.. prefix cmd)))))))
 
 (fn _G.bufnext []
   (vim.api.nvim_command (if (not= 0 (vim.fn.exists ":BufferNext"))
@@ -44,8 +35,8 @@
   (when str
     (let [s (string.gsub str "^[%s-_]+" "")]
       (when (not= 0 (length s))
-        (let [(start stop) (string.find s "^[^%a%s-_]*[^%l%s-_]*[^%u%s-_]*")]
-          (when (> stop 0)
+        (let [[start stop] [(string.find s "^[^%a%s-_]*[^%l%s-_]*[^%u%s-_]*")]]
+          (when (< 0 stop)
             (values (string.lower (string.sub s start stop))
                     (if (<= (+ stop 1) (length s)) (string.sub s (+ stop 1))))))))))
 
@@ -72,7 +63,7 @@
 
 (set FORMATTERS.camel (fn [str] (uncapitalize (FORMATTERS.pascal str))))
 
-(lambda _G.convertcase [fmt str]
+(λ _G.convertcase [fmt str]
   (if (and (= :string (type str)) (not= 0 (length str)))
       (do
         (vim.validate :fmt fmt :string)
@@ -92,8 +83,6 @@
 (fn _G.set_operatorfunc [f]
   (set _G.operatorfunction f)
   (set vim.o.operatorfunc "v:lua.operatorfunction_apply"))
-
-(global-set :set-operatorfunc _G.set_operatorfunc)
 
 (fn _G.cargo [args] (term-run (.. "cargo " args)))
 

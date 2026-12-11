@@ -4,7 +4,7 @@
   (local bins [])
 
   (fn done []
-    (dec! cnt)
+    (set cnt (- cnt 1))
     (when (= 0 cnt)
       (tset (require :conform) :formatters :golines
             {:command (if bins.golines bins.golines :golines)

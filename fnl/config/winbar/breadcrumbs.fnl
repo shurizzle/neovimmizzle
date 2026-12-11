@@ -1,3 +1,4 @@
+(local {: copy : dec : empty? : inc : some : trim} (require :config.stdlib))
 (local states [])
 (local cache [])
 (local {: ensure-winnr : stl-escape} (require :config.winbar.util))

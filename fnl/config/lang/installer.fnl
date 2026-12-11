@@ -1,3 +1,4 @@
+(local {: string?} (require :config.stdlib))
 (local *installers* [])
 
 (fn default-timeout []

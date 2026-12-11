@@ -1,3 +1,4 @@
+(local {: has} (require :config.stdlib))
 (fn config []
   ((. (require :osc52) :setup) {:max_length 0
                                 :silent false

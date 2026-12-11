@@ -1,3 +1,4 @@
+(local {: empty? : inc : some} (require :config.stdlib))
 (local SymbolKind {:File 1
                    :Module 2
                    :Namespace 3

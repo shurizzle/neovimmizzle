@@ -1,3 +1,4 @@
+(local {: has} (require :config.stdlib))
 (local after-load nil)
 (var loaded false)
 (fn -after-load []

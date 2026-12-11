@@ -1,3 +1,4 @@
+(local {: exepath} (require :config.stdlib))
 (local {: is} (require :config.platform))
 (local {:join path-join} (require :config.path))
 (local {: mason-get-install-path} (require :config.lang.util))

@@ -1,3 +1,5 @@
+(local {: const : function? : nil? : number? : string? : table?}
+       (require :config.stdlib))
 (local *curved-borders* ["╭" "─" "╮" "│" "╯" "─" "╰" "│"])
 (local *float-config* {:relative :editor
                        :style :minimal

@@ -1,3 +1,4 @@
+(local {: empty? : once : string?} (require :config.stdlib))
 (local {: ensure-bufnr : buf-is-visible} (require :config.winbar.util))
 (local {: get : get-or-create :delete *delete}
        (require :config.winbar.lsp.state))

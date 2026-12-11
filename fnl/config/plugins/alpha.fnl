@@ -1,3 +1,4 @@
+(local {: inc : nil?} (require :config.stdlib))
 (local neovim
        ["                               __                "
         "  ___     ___    ___   __  __ /\\_\\    ___ ___    "

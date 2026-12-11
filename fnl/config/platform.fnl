@@ -1,3 +1,4 @@
+(local {: readonly-table : some} (require :config.stdlib))
 (macro match-os [& args]
   (assert-compile (= 0 (% (length args) 2)) "Invalid match-os syntax" args)
   `(let [os# (. (vim.loop.os_uname) :sysname)]

@@ -1,3 +1,4 @@
+(local {: executable : has} (require :config.stdlib))
 (local {: is} (require :config.platform))
 
 (when (has :nvim-0.10.0)

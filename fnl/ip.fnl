@@ -1,3 +1,4 @@
+(local {: empty? : number? : some} (require :config.stdlib))
 (local HEXMAP {:0 0
                :1 1
                :2 2

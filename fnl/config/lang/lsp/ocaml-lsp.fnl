@@ -1,3 +1,4 @@
+(local {: exepath} (require :config.stdlib))
 (local {:join path-join} (require :config.path))
 (local installer (require :config.lang.installer))
 (local {: bin-or-install : mason-get-install-path : lspconfig}
