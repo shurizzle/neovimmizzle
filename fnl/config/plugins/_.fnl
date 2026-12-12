@@ -418,6 +418,11 @@
                 :name :haskell-tools
                 :deps [:plenary])
 
+  (use-package! :Julian/lean.nvim
+                :name :lean
+                :event ["BufReadPre *.lean" "BufNewFile *.lean"]
+                :init #(set vim.g.lean_config {:mappings true}))
+
   (use-package! :mfussenegger/nvim-jdtls
                 :name :jdtls)
 

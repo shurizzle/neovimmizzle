@@ -8,11 +8,7 @@
                          :revision :ee1c64cc15e96430c51914dfee7ca205159b0586}})
     (set parsers.pezzo
          {:install_info {:url "https://github.com/shurizzle/tree-sitter-pezzo"
-                         :revision :782d4b528ed5b8d21909ff2c174c595f8dd02d09}})
-    (set parsers.lean
-         {:install_info {:url "https://github.com/Julian/tree-sitter-lean"
-                         :branch :main
-                         :queries :queries}})))
+                         :revision :782d4b528ed5b8d21909ff2c174c595f8dd02d09}})))
 
 (fn init []
   ;; nvim-treesitter (main) fires this before every install/update.
