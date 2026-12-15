@@ -20,7 +20,9 @@
                           :border {:style :rounded
                                    :text {:top border-top-text
                                           :top_align :left}}
-                          :win_options {:winhighlight "NormalFloat:Normal,FloatBorder:Normal"}}
+                          :win_options {:winhighlight "NormalFloat:Normal,FloatBorder:Normal"
+                                        :smoothscroll false
+                                        :wrap false}}
                          {:default_value default-value
                           :on_close #(on-done nil)
                           :on_submit #(on-done $1)})
