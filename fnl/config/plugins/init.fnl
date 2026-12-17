@@ -30,7 +30,7 @@
                :lazy false
                :enabled (not (has :nvim-0.9.0))})
 
-(table.insert config 1 {1 :rktjmp/hotpot.nvim :lazy false})
+(table.insert config 1 {1 :rktjmp/hotpot.nvim :lazy false :tag :v1.0.0})
 (table.insert config 1 {1 :folke/lazy.nvim :lazy false :tag :stable})
 (table.insert config 1 {1 :williamboman/mason.nvim
                         :lazy true
